@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c10x48xnpfnw3"]
+
+[ext_resource type="Texture2D" uid="uid://coxwbqrou3n7y" path="res://assets/sprites/apple.png" id="1_h071m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
+size = Vector2(14, 14)
+
+[node name="Apple" type="Area2D" unique_id=249651430 groups=["Apple"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=690318227]
+texture = ExtResource("1_h071m")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1818834140]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_iywne")

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://duoqn65548d31"]
+
+[ext_resource type="Script" uid="uid://bq1e3gmpx4y52" path="res://scripts/hud.gd" id="1_ahhtf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahhtf"]
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oo0fn"]
+bg_color = Color(0.6, 0.6, 0.6, 0.25490198)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
+bg_color = Color(0.6, 0.6, 0.6, 0.6745098)
+corner_detail = 1
+
+[node name="HUD" type="CanvasLayer" unique_id=1432930162]
+process_mode = 3
+script = ExtResource("1_ahhtf")
+
+[node name="Panel" type="Panel" parent="." unique_id=718230645]
+self_modulate = Color(0, 0, 0, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=511119011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/HBoxContainer" unique_id=903819392]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/HBoxContainer/VBoxContainer" unique_id=1925409936]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="Panel/HBoxContainer/VBoxContainer" unique_id=243918200]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighScore" type="Label" parent="Panel/HBoxContainer/VBoxContainer" unique_id=544644269]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "High Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/HBoxContainer/VBoxContainer" unique_id=2111952185]
+layout_mode = 2
+theme_override_constants/margin_top = 15
+
+[node name="GridContainer" type="GridContainer" parent="Panel/HBoxContainer/VBoxContainer/MarginContainer" unique_id=981700437]
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 2
+
+[node name="ExitButton" type="Button" parent="Panel/HBoxContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=1874393037]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oo0fn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5ysmq")
+text = "Quit
+"
+
+[node name="RestartButton" type="Button" parent="Panel/HBoxContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=1815368220]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oo0fn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5ysmq")
+text = "Restart "
+
+[connection signal="pressed" from="Panel/HBoxContainer/VBoxContainer/MarginContainer/GridContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Panel/HBoxContainer/VBoxContainer/MarginContainer/GridContainer/RestartButton" to="." method="_on_restart_button_pressed"]

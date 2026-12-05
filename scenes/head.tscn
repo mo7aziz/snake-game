@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://hwwa4qypvsjq"]
+
+[ext_resource type="Script" uid="uid://ds3vfxngrmgjd" path="res://scripts/head.gd" id="1_d75dd"]
+[ext_resource type="Texture2D" uid="uid://xexki1py8irm" path="res://assets/sprites/head.png" id="1_nsfte"]
+[ext_resource type="AudioStream" uid="uid://psqelphm4dgg" path="res://assets/sounds/bit_1.wav" id="3_6rdic"]
+[ext_resource type="AudioStream" uid="uid://b4tykg43dwg61" path="res://assets/sounds/bit_2.wav" id="4_480qb"]
+[ext_resource type="AudioStream" uid="uid://bm80h67lv732m" path="res://assets/sounds/die.wav" id="5_tctuf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xp7u1"]
+size = Vector2(14, 14)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xp7u1"]
+streams_count = 2
+stream_0/stream = ExtResource("3_6rdic")
+stream_1/stream = ExtResource("4_480qb")
+
+[node name="Head" type="Area2D" unique_id=190097015]
+script = ExtResource("1_d75dd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=27550720]
+texture = ExtResource("1_nsfte")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1432357574]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_xp7u1")
+
+[node name="EatSound" type="AudioStreamPlayer" parent="." unique_id=835883173]
+stream = SubResource("AudioStreamRandomizer_xp7u1")
+
+[node name="DieSound" type="AudioStreamPlayer" parent="." unique_id=1242681210]
+stream = ExtResource("5_tctuf")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
